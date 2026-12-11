@@ -25,7 +25,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onNavigate }) => {
       ? (db.reviews.reduce((s, r) => s + r.overallRating, 0) / db.reviews.length).toFixed(1)
       : '0.0';
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     if (!currentUser) {
@@ -34,8 +34,8 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onNavigate }) => {
     }
 
     const res = editingId
-      ? updateOwnReview(editingId, { overallRating, foodRating, serviceRating, comment, suggestion })
-      : submitReview({ overallRating, foodRating, serviceRating, comment, suggestion });
+      ? await updateOwnReview(editingId, { overallRating, foodRating, serviceRating, comment, suggestion })
+      : await submitReview({ overallRating, foodRating, serviceRating, comment, suggestion });
 
     if (!res.ok) {
       setErrorMsg(res.error || 'Unable to save review.');

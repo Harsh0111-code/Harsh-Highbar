@@ -58,7 +58,7 @@ export const ReservationsPage: React.FC<ReservationsPageProps> = ({ onNavigate }
     ? db.reservations.filter((r) => r.userId === currentUser.id)
     : [];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     if (!currentUser) {
@@ -66,7 +66,7 @@ export const ReservationsPage: React.FC<ReservationsPageProps> = ({ onNavigate }
       return;
     }
 
-    const res = createReservation({
+    const res = await createReservation({
       customerName,
       customerPhone,
       customerEmail,

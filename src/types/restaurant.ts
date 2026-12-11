@@ -7,7 +7,7 @@ export interface UserRecord {
   name: string;
   email: string;
   phone: string;
-  passwordHash: string;
+  passwordHash?: string;
   role: UserRole;
   loyaltyPoints: number;
   lifetimePoints: number;
@@ -216,6 +216,16 @@ export interface RestaurantSettingsRecord {
   updatedAt: string;
 }
 
+export interface TableLockRecord {
+  lockId: string;
+  date: string;
+  timeSlot: string;
+  tableId: string;
+  reservationId: string;
+  userId: string;
+  createdAt: string;
+}
+
 export interface CartItem {
   menuItem: MenuItemRecord;
   quantity: number;
@@ -226,6 +236,7 @@ export interface DatabaseState {
   categories: CategoryRecord[];
   menuItems: MenuItemRecord[];
   tables: TableRecord[];
+  tableLocks: TableLockRecord[];
   orders: OrderRecord[];
   reservations: ReservationRecord[];
   offers: OfferRecord[];

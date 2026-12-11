@@ -63,9 +63,9 @@ export const AdminMenuView: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = saveMenuItem({
+    const res = await saveMenuItem({
       id: editingId,
       name,
       description,
@@ -80,10 +80,10 @@ export const AdminMenuView: React.FC = () => {
     if (res.ok) resetForm();
   };
 
-  const handleAddCategory = (e: React.FormEvent) => {
+  const handleAddCategory = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCategoryName.trim()) return;
-    saveCategory({
+    await saveCategory({
       name: newCategoryName.trim(),
       description: 'Custom menu section',
       displayOrder: db.categories.length + 1,
@@ -338,9 +338,9 @@ export const AdminOffersView: React.FC = () => {
 
   if (!db) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = saveOffer({
+    const res = await saveOffer({
       title,
       code,
       type,
@@ -503,9 +503,9 @@ export const AdminInventoryView: React.FC = () => {
 
   const lowStockItems = db.inventory.filter((i) => i.quantity <= i.minStockLevel);
 
-  const handleAdd = (e: React.FormEvent) => {
+  const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = saveInventoryItem({
+    const res = await saveInventoryItem({
       ingredientName,
       category,
       quantity: Number(quantity),
@@ -744,7 +744,7 @@ export const AdminReviewsView: React.FC = () => {
 };
 
 export const AdminSettingsView: React.FC = () => {
-  const { db, updateRestaurantSettings, resetDemoDatabase } = useRestaurant();
+  const { db, updateRestaurantSettings, seedFirestoreSampleData } = useRestaurant();
   const s = db?.restaurantSettings;
 
   const [form, setForm] = useState({
@@ -764,9 +764,9 @@ export const AdminSettingsView: React.FC = () => {
 
   if (!db) return null;
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateRestaurantSettings({
+    await updateRestaurantSettings({
       ...form,
       taxRatePercent: Number(form.taxRatePercent),
       loyaltyEarnDivisorInr: Number(form.loyaltyEarnDivisorInr),
@@ -895,10 +895,10 @@ export const AdminSettingsView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
           <button
             type="button"
-            onClick={() => resetDemoDatabase()}
-            className="px-4 py-2.5 border border-red-500/40 text-red-300 text-xs font-medium rounded-lg hover:bg-red-950/40"
+            onClick={() => seedFirestoreSampleData(true)}
+            className="px-4 py-2.5 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-medium rounded-lg hover:bg-[#D4AF37]/10"
           >
-            Reset Sample Data
+            Seed Sample Data to Firestore
           </button>
           <button
             type="submit"

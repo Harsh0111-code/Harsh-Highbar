@@ -93,7 +93,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose, onNavigat
   const tax = Math.round((taxable * taxRate) / 100);
   const grandTotal = taxable + tax;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     if (!currentUser) {
@@ -102,7 +102,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose, onNavigat
       return;
     }
 
-    const res = placeOrder({
+    const res = await placeOrder({
       customerName,
       customerPhone,
       customerEmail,

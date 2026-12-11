@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered customer or administrator profile and loyalty balance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["CUSTOMER", "ADMIN"] },
+        "loyaltyPoints": { "type": "number" },
+        "lifetimePoints": { "type": "number" },
+        "referralCode": { "type": "string", "maxLength": 32 },
+        "referredBy": { "type": "string", "maxLength": 128 },
+        "dietaryPreference": { "type": "string", "enum": ["All", "Veg", "Non-Veg"] },
+        "savedAddress": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "role", "loyaltyPoints", "lifetimePoints", "referralCode", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Verified administrator role marker document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Digital menu category definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 240 },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "displayOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Restaurant food or beverage item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "maxLength": 60 },
+        "priceInr": { "type": "number" },
+        "isAvailable": { "type": "boolean" },
+        "dietary": { "type": "string", "enum": ["Veg", "Non-Veg"] },
+        "isBestseller": { "type": "boolean" },
+        "prepTimeMins": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "category", "priceInr", "isAvailable", "dietary", "isBestseller", "prepTimeMins", "createdAt", "updatedAt"]
+    },
+    "DiningTable": {
+      "title": "DiningTable",
+      "description": "Physical table seating configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tableNumber": { "type": "string", "maxLength": 20 },
+        "zone": { "type": "string", "enum": ["Main Dining", "Highbar Lounge", "Private Booth", "Chef Counter"] },
+        "capacity": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tableNumber", "zone", "capacity", "isActive", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer dine-in or takeaway food order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "orderType": { "type": "string", "enum": ["Dine-In", "Takeaway"] },
+        "tableNumber": { "type": "string", "maxLength": 20 },
+        "deliveryAddress": { "type": "string", "maxLength": 300 },
+        "paymentMethod": { "type": "string", "enum": ["Pay at Restaurant", "Cash on Delivery"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending Payment at Venue", "Pay on Delivery", "Settled at Venue"] },
+        "items": { "type": "array" },
+        "subtotalInr": { "type": "number" },
+        "taxInr": { "type": "number" },
+        "discountInr": { "type": "number" },
+        "loyaltyPointsRedeemed": { "type": "number" },
+        "appliedOfferCode": { "type": "string", "maxLength": 80 },
+        "totalInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["Order Received", "Confirmed", "Preparing", "Ready", "Completed", "Cancelled"] },
+        "loyaltyCredited": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerPhone", "customerEmail", "orderType", "paymentMethod", "paymentStatus", "items", "subtotalInr", "taxInr", "discountInr", "loyaltyPointsRedeemed", "totalInr", "status", "loyaltyCredited", "createdAt", "updatedAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Customer table booking record with PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reservationCode": { "type": "string", "maxLength": 30 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "maxLength": 30 },
+        "guests": { "type": "number" },
+        "tableId": { "type": "string", "maxLength": 128 },
+        "tableNumber": { "type": "string", "maxLength": 20 },
+        "specialRequests": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Cancelled", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reservationCode", "userId", "customerName", "customerPhone", "customerEmail", "date", "timeSlot", "guests", "tableId", "tableNumber", "status", "createdAt", "updatedAt"]
+    },
+    "TableLock": {
+      "title": "TableLock",
+      "description": "Non-PII atomic slot reservation lock preventing double-booking.",
+      "type": "object",
+      "properties": {
+        "lockId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "maxLength": 30 },
+        "tableId": { "type": "string", "maxLength": 128 },
+        "reservationId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lockId", "date", "timeSlot", "tableId", "reservationId", "userId", "createdAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional campaign or discount code.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 400 },
+        "type": { "type": "string", "enum": ["Weekly Offer", "Festival Promotion", "Discount Campaign", "Member Exclusive"] },
+        "discountPercent": { "type": "number" },
+        "flatDiscountInr": { "type": "number" },
+        "minOrderInr": { "type": "number" },
+        "expiryDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "isEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "code", "description", "type", "minOrderInr", "expiryDate", "isEnabled", "createdAt", "updatedAt"]
+    },
+    "LoyaltyTransaction": {
+      "title": "LoyaltyTransaction",
+      "description": "Audit ledger entry for customer loyalty points.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["Earned", "Redeemed", "Referral Bonus", "Adjustment"] },
+        "points": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "relatedOrderId": { "type": "string", "maxLength": 128 },
+        "rewardId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "points", "description", "createdAt"]
+    },
+    "Voucher": {
+      "title": "Voucher",
+      "description": "Redeemed single-use loyalty discount voucher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "discountInr": { "type": "number" },
+        "minOrderInr": { "type": "number" },
+        "used": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "userId", "title", "discountInr", "minOrderInr", "used", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer dining review and service feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "overallRating": { "type": "number" },
+        "foodRating": { "type": "number" },
+        "serviceRating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "suggestion": { "type": "string", "maxLength": 400 },
+        "isFeatured": { "type": "boolean" },
+        "adminReply": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "customerName", "overallRating", "foodRating", "serviceRating", "comment", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Kitchen and bar stock tracking record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ingredientName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Proteins", "Produce", "Spices & Dry", "Dairy", "Bar & Spirits", "Packaging"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "enum": ["kg", "L", "pcs", "bottles", "packs"] },
+        "minStockLevel": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 120 },
+        "updatedBy": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ingredientName", "category", "quantity", "unit", "minStockLevel", "supplier", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Editable venue location, contact, and tax configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 40 },
+        "brandName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "googleMapsUrl": { "type": "string", "maxLength": 400 },
+        "phone": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "openingHours": { "type": "string", "maxLength": 160 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "taxRatePercent": { "type": "number" },
+        "loyaltyEarnDivisorInr": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "brandName", "tagline", "address", "googleMapsUrl", "phone", "email", "openingHours", "taxRatePercent", "loyaltyEarnDivisorInr", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Customer and admin account profiles with PII isolation."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Authoritative admin UID allowlist."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Digital menu categories."
+    },
+    "/menuItems/{menuItemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Digital menu dishes and beverages."
+    },
+    "/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/DiningTable" },
+      "description": "Restaurant seating tables."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer dine-in and takeaway orders."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Customer table reservations."
+    },
+    "/tableLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/TableLock" },
+      "description": "Atomic non-PII slot lock documents preventing double-booking."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Promotional campaigns and discount codes."
+    },
+    "/loyaltyTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/LoyaltyTransaction" },
+      "description": "Loyalty points earn and redeem ledger."
+    },
+    "/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/Voucher" },
+      "description": "Customer-redeemed single-use loyalty vouchers."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews and management responses."
+    },
+    "/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Admin-only ingredient inventory."
+    },
+    "/restaurantSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/RestaurantSettings" },
+      "description": "Venue address, contact, social links, and tax settings."
+    }
+  }
+}

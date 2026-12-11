@@ -683,11 +683,24 @@ export function createSeedDatabase(adminPasswordHash: string, guestPasswordHash:
     updatedAt: now,
   };
 
+  const tableLocks = reservations
+    .filter((r) => r.status === 'Pending' || r.status === 'Confirmed')
+    .map((r) => ({
+      lockId: `${r.date}_${r.timeSlot.replace(/[^a-zA-Z0-9]/g, '')}_${r.tableId}`,
+      date: r.date,
+      timeSlot: r.timeSlot,
+      tableId: r.tableId,
+      reservationId: r.id,
+      userId: r.userId,
+      createdAt: r.createdAt,
+    }));
+
   return {
     users,
     categories,
     menuItems,
     tables,
+    tableLocks,
     orders,
     reservations,
     offers,

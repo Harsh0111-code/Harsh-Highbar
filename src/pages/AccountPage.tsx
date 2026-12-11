@@ -52,9 +52,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate }) => {
   const myReservations = db.reservations.filter((r) => r.userId === currentUser.id);
   const tier = getMembershipTier(currentUser.lifetimePoints);
 
-  const handleSaveProfile = (e: React.FormEvent) => {
+  const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateProfile({ name, phone, dietaryPreference, savedAddress });
+    await updateProfile({ name, phone, dietaryPreference, savedAddress });
   };
 
   return (
@@ -92,8 +92,8 @@ export const AccountPage: React.FC<AccountPageProps> = ({ onNavigate }) => {
             )}
             <button
               type="button"
-              onClick={() => {
-                logout();
+              onClick={async () => {
+                await logout();
                 onNavigate('home');
               }}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-sm text-[#F5F2EB] hover:border-red-400/50 hover:text-red-300"
