@@ -1,0 +1,6 @@
+{
+  "name": "HARSH HIGHBAR",
+  "description": "Full-stack luxury restaurant, cocktail lounge, ordering, reservation, loyalty, and management platform for HARSH HIGHBAR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
